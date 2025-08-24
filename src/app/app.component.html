@@ -1,0 +1,8 @@
+<app-header (toggleSidebarEvent)="toggleSidebar()"></app-header>
+<div>
+    <app-sidebar *ngIf="sidebarOpen"></app-sidebar>
+    <main class="main" [ngClass]="{'full-width': !sidebarOpen}">
+        <router-outlet></router-outlet>
+        <app-footer></app-footer>
+    </main>
+</div>

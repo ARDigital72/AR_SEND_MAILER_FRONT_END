@@ -1,0 +1,83 @@
+.sidebar {
+    width: 260px;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    bottom: 0;
+    background: #fff;
+    border-right: 1px solid #e0e0e0;
+    padding: 15px 0;
+    transition: all 0.3s ease-in-out;
+    z-index: 1000;
+    overflow-y: auto;
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    color: #012970;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 18px;
+    border-radius: 8px;
+    transition: 0.3s ease;
+    letter-spacing: 0.3px;
+}
+
+.sidebar-nav .nav-link i {
+    font-size: 18px;
+    margin-right: 12px;
+    color: #012970;
+}
+
+.sidebar-nav .nav-link:hover {
+    background: #f3f6ff;
+    color: #0d6efd;
+}
+
+.sidebar-nav .nav-link:hover i {
+    color: #0d6efd;
+}
+
+.sidebar-nav .nav-link.active {
+    background: #0d6efd;
+    color: #fff !important;
+    font-weight: 600;
+    box-shadow: inset 2px 0 0 #084298;
+}
+
+.sidebar-nav .nav-link.active i {
+    color: #fff;
+}
+
+.sidebar-nav .collapse .nav-link {
+    padding: 10px 20px 10px 50px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #555;
+}
+
+.sidebar-nav .collapse .nav-link:hover {
+    background: #eef3ff;
+    color: #0d6efd;
+}
+
+.sidebar-nav .collapse .nav-link.active {
+    background: #0d6efd;
+    color: #fff;
+    border-radius: 6px;
+}
+
+.arrow-icon {
+    transition: transform 0.3s ease;
+    font-size: 14px;
+    color: #999;
+}
+
+.nav-link[aria-expanded="true"] .arrow-icon {
+    transform: rotate(90deg);
+    color: #0d6efd;
+}

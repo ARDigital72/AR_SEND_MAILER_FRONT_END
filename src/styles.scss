@@ -1,0 +1,25 @@
+/* You can add global styles to this file, and also import other style files */
+@import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
+@import "../node_modules/bootstrap-icons/font/bootstrap-icons.css";
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #f6f9ff;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.main {
+    margin-top: 60px;
+    margin-left: 260px;
+    padding: 20px;
+    transition: all 0.3s ease-in-out;
+}
+
+.main.full-width {
+    margin-left: 0;
+}

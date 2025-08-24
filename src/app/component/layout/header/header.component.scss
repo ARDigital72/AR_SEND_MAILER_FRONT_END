@@ -1,0 +1,37 @@
+.header {
+    background: #fff;
+    padding: 15px;
+    box-shadow: 0px 2px 20px rgba(1, 41, 112, 0.1);
+}
+
+.logo img {
+    max-height: 45px;
+}
+
+.logo span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #012970;
+}
+
+.toggle-sidebar-btn {
+    font-size: 24px;
+    cursor: pointer;
+    color: #012970;
+    margin-left: 80px;
+}
+
+.header-nav .nav-link {
+    color: #012970;
+    padding: 0 10px;
+    font-size: 18px;
+}
+
+.badge-number {
+    font-size: 10px;
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    padding: 3px 6px;
+    border-radius: 50%;
+}
