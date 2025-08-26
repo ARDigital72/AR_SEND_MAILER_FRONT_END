@@ -1,0 +1,83 @@
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--hover-bg);
+}
+
+.login-box {
+  width: 380px;
+  background: var(--primary-bg);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.logo-wrapper {
+  margin-bottom: 20px;
+}
+
+.logo-bg {
+  background: var(--hover-text);
+  border-top-left-radius: 50% 40%;
+  border-top-right-radius: 50% 40%;
+  padding: 30px 0 15px 0;
+}
+
+.logo {
+  max-width: 160px;
+}
+
+.title {
+  color: var(--primary-text);
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--hover-bg);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-group input:focus {
+  border-color: var(--hover-text);
+  box-shadow: 0 0 6px rgba(13, 110, 253, 0.3);
+}
+
+.btn.primary {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--hover-text), var(--active-bg));
+  color: var(--active-text);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn.primary:hover {
+  background: linear-gradient(135deg, var(--primary-text), var(--active-bg));
+}

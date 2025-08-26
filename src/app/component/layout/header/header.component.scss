@@ -1,5 +1,5 @@
 .header {
-    background: #fff;
+    background: var(--primary-bg);
     padding: 15px;
     box-shadow: 0px 2px 20px rgba(1, 41, 112, 0.1);
 }
@@ -11,18 +11,18 @@
 .logo span {
     font-size: 14px;
     font-weight: 600;
-    color: #012970;
+    color: var(--primary-text);
 }
 
 .toggle-sidebar-btn {
     font-size: 24px;
     cursor: pointer;
-    color: #012970;
+    color: var(--primary-text);
     margin-left: 80px;
 }
 
 .header-nav .nav-link {
-    color: #012970;
+    color: var(--primary-text);
     padding: 0 10px;
     font-size: 18px;
 }
@@ -34,4 +34,6 @@
     right: 8px;
     padding: 3px 6px;
     border-radius: 50%;
+    background: var(--hover-bg);
+    color: var(--hover-text);
 }

@@ -7,7 +7,12 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   sidebarOpen = true;
-
+  islogin = false;
+  constructor() {
+    if (localStorage.getItem('AESendToken')) {
+      this.islogin = true
+    }
+  }
   toggleSidebar() {
     this.sidebarOpen = !this.sidebarOpen;
   }

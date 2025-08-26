@@ -2,15 +2,29 @@
 @import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
 @import "../node_modules/bootstrap-icons/font/bootstrap-icons.css";
 
+/* Global Variables */
+:root {
+    --primary-bg: #ffffff;
+    --primary-text: #012970;
+    --hover-bg: #f3f6ff;
+    --hover-text: #0d6efd;
+    --active-bg: #084298;
+    --active-text: #ffffff;
+    --hover-bg: #f3f6ff;
+    --hover-text: #0d6efd;
+    --body-bg: #f6f9ff;
+}
+
 body {
     font-family: "Poppins", sans-serif;
-    background: #f6f9ff;
+    background: var(--body-bg);
 }
 
 .sidebar {
     position: fixed;
     top: 0;
     left: 0;
+    background: var(--primary-bg);
 }
 
 .main {
@@ -22,4 +36,38 @@ body {
 
 .main.full-width {
     margin-left: 0;
+}
+
+.breadcrumb-container {
+    padding: 10px 0;
+}
+
+.custom-breadcrumb {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    font-size: 18px;
+}
+
+.custom-breadcrumb li {
+    color: var(--breadcrumb-text);
+    margin-right: 8px;
+    position: relative;
+}
+
+.custom-breadcrumb li:not(:last-child)::after {
+    content: "/";
+    margin-left: 8px;
+    color: var(--breadcrumb-separator);
+}
+
+.custom-breadcrumb li a {
+    text-decoration: none;
+    color: var(--breadcrumb-text);
+}
+
+.custom-breadcrumb li.active {
+    color: var(--breadcrumb-active);
+    font-weight: 500;
 }

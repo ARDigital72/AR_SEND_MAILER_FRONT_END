@@ -4,8 +4,8 @@
     left: 0;
     width: 100%;
     height: 60px;
-    background: #f8f9fa;
-    color: #333;
+    background: var(--hover-bg);
+    color: var(--primary-text);
     text-align: center;
     line-height: 60px;
     font-size: 14px;
@@ -13,23 +13,22 @@
     z-index: 1000;
 }
 
-
 .footer .copyright {
     margin-bottom: 5px;
 }
 
 .footer .copyright span {
     font-weight: 600;
-    color: #012970;
+    color: var(--primary-text);
 }
 
 .footer .credits {
     font-size: 13px;
-    color: #012970;
+    color: var(--primary-text);
 }
 
 .footer .credits a {
-    color: #4154f1;
+    color: var(--hover-text);
     text-decoration: none;
     font-weight: 500;
 }
