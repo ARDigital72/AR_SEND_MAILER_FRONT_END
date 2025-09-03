@@ -7,6 +7,12 @@ import { AppComponent } from './app.component';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { PasswordModule } from 'primeng/password';
+import { TableModule } from 'primeng/table';
+import { InputTextModule } from 'primeng/inputtext';
+import { TooltipModule } from 'primeng/tooltip';
+import { DropdownModule } from 'primeng/dropdown';
+import { MultiSelectModule } from 'primeng/multiselect';
+import { BadgeModule } from 'primeng/badge';
 
 import { DashboardComponent } from './component/dashboard/dashboard.component';
 import { HeaderComponent } from './component/layout/header/header.component';
@@ -14,10 +20,14 @@ import { FooterComponent } from './component/layout/footer/footer.component';
 import { SidebarComponent } from './component/layout/sidebar/sidebar.component';
 import { LoginComponent } from './component/auth/login/login.component';
 import { RegistrationComponent } from './component/auth/registration/registration.component';
+import { MailComponent } from './component/mail/mail.component';
+
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from './services/auth/auth.service';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { AuthInterceptor } from './interceptor/auth.interceptor';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -26,7 +36,8 @@ import { HttpClientModule } from '@angular/common/http';
     FooterComponent,
     SidebarComponent,
     LoginComponent,
-    RegistrationComponent
+    RegistrationComponent,
+    MailComponent
   ],
   imports: [
     HttpClientModule,
@@ -34,12 +45,23 @@ import { HttpClientModule } from '@angular/common/http';
     BrowserAnimationsModule,
     AppRoutingModule,
     CommonModule,
+    FormsModule,
     ReactiveFormsModule,
     ButtonModule,
     CardModule,
-    PasswordModule
+    PasswordModule,
+    TableModule,
+    InputTextModule,
+    TooltipModule,
+    DropdownModule,
+    MultiSelectModule,
+    BadgeModule
   ],
-  providers: [AuthService],
+  providers: [AuthService, {
+    provide: HTTP_INTERCEPTORS,
+    useClass: AuthInterceptor,
+    multi: true
+  }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

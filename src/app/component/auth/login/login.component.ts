@@ -3,7 +3,6 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../../../services/auth/auth.service';
 import { Router } from '@angular/router';
 
-
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -25,11 +24,10 @@ export class LoginComponent {
         next: (result: any) => {
           if (result.token) {
             localStorage.setItem('AESendToken', result.token);
-            window.location.reload(); 
+            window.location.reload();
           }
         },
         error: (err) => {
-          console.log("Error Response 👉", err);
           if (err.error && err.error.message) {
             alert(err.error.message);
           } else {

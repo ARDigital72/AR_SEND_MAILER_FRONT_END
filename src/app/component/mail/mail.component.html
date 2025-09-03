@@ -1,0 +1,80 @@
+<ul class="custom-breadcrumb d-flex list-unstyled">
+    <li><a href="#">Home</a></li>
+    <li class="active">Mail</li>
+</ul>
+
+<p-table #dt [value]="MailData" [(selection)]="selectedMails" dataKey="_id" [paginator]="true" [rows]="5"
+    [rowsPerPageOptions]="[5,10,20]" [globalFilterFields]="['mail_ID','status']" [showCurrentPageReport]="true"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" styleClass="mail-table">
+    <ng-template pTemplate="caption">
+        <div class="d-flex align-items-center justify-content-between p-2 bg-light rounded">
+            <div class="position-relative" style="width: 280px;">
+                <i class="pi pi-search text-muted position-absolute top-50 start-0 translate-middle-y ms-2"></i>
+                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search mail ID or status..."
+                    class="form-control ps-5" />
+            </div>
+            <button pButton icon="pi pi-trash" label="Delete" class="btn btn-danger" (click)="deleteSelected()"
+                [disabled]="!selectedMails?.length">
+            </button>
+        </div>
+    </ng-template>
+    <ng-template pTemplate="header">
+        <tr>
+            <th style="width: 40px">
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+            </th>
+            <th pSortableColumn="mail_ID" class="sortable-header">
+                Mail ID <p-sortIcon field="mail_ID"></p-sortIcon>
+            </th>
+            <th pSortableColumn="status" class="sortable-header">
+                Status <p-sortIcon field="status"></p-sortIcon>
+                <p-columnFilter type="boolean" field="status" display="menu" [showOperator]="false"
+                    [showMatchModes]="false" [showAddButton]="false" [showClearButton]="true">
+                    <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                        <p-dropdown [options]="statuses" [ngModel]="value" (onChange)="filter($event.value)"
+                            placeholder="Select Status" appendTo="body">
+                        </p-dropdown>
+                    </ng-template>
+                </p-columnFilter>
+            </th>
+            <th style="width: 120px;">Actions</th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-cust let-rowIndex="rowIndex">
+        <tr [ngClass]="{'table-active editing-row': editingRow === cust}">
+            <td><p-tableCheckbox [value]="cust"></p-tableCheckbox></td>
+            <td *ngIf="editingRow !== cust">{{ cust.mail_ID }}</td>
+            <td *ngIf="editingRow === cust">
+                <input [(ngModel)]="editableMail.mail_ID" type="text" class="form-control form-control-sm"
+                    placeholder="Enter Mail ID" />
+            </td>
+
+            <td>
+                <button type="button" [class]="cust.status ? 'btn btn-success' : 'btn btn-secondary'"
+                    (click)="toggleStatus(cust)">
+                    <i [class]="cust.status ? 'pi pi-check-circle me-1' : 'pi pi-minus-circle me-1'"></i>
+                    {{ cust.status ? 'Active' : 'Inactive' }}
+                </button>
+            </td>
+            <td>
+                <ng-container *ngIf="editingRow !== cust">
+                    <button type="button" class="btn text-primary" (click)="editRow(cust)" title="Edit">
+                        <i class="pi pi-pencil"></i>
+                    </button>
+                    <button type="button" class="btn text-danger" (click)="deleteMail(cust)" title="Delete">
+                        <i class="pi pi-trash"></i>
+                    </button>
+                </ng-container>
+
+                <div class="d-flex" *ngIf="editingRow === cust">
+                    <button type="button" class="btn text-success" (click)="saveRow(cust)">
+                        <i class="pi pi-check me-1"></i>
+                    </button>
+                    <button type="button" class="btn text-danger" (click)="cancelEdit()">
+                        <i class="pi pi-times me-1"></i>
+                    </button>
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>

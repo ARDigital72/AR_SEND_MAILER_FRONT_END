@@ -32,7 +32,7 @@
     color: var(--hover-text);
 }
 
-.sidebar-nav .nav-link.active {
+.sidebar-nav .collapse .active {
     background: var(--hover-bg);
     color: var(--primary-text) !important;
     font-weight: 600;
@@ -58,5 +58,5 @@
 }
 
 .nav-link[aria-expanded="true"] .arrow-icon {
-    color: var(--hover-bg);
+    transform: rotate(90deg);
 }
