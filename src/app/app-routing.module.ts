@@ -5,6 +5,7 @@ import { LoginComponent } from './component/auth/login/login.component';
 import { RegistrationComponent } from './component/auth/registration/registration.component';
 import { AuthGuard } from './Guard/auth.guard';
 import { AlreadyAuthGuard } from './Guard/already/alreadyauth.guard';
+import { MailComponent } from './component/mail/mail.component';
 
 const routes: Routes = [
   {
@@ -18,6 +19,10 @@ const routes: Routes = [
   }, {
     path: 'dashboard',
     component: DashboardComponent,
+    canActivate: [AuthGuard]
+  }, {
+    path: 'mail',
+    component: MailComponent,
     canActivate: [AuthGuard]
   }
 ];

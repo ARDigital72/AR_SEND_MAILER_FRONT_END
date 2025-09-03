@@ -15,7 +15,6 @@ export class AuthService {
     return this.http.post(this.apiURL + 'login', data)
   }
   registration(data: any) {
-    console.log(data)
     return this.http.post(this.apiURL + 'registration', data)
   }
 }

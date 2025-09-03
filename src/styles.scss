@@ -2,7 +2,6 @@
 @import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
 @import "../node_modules/bootstrap-icons/font/bootstrap-icons.css";
 
-/* Global Variables */
 :root {
     --primary-bg: #ffffff;
     --primary-text: #012970;
@@ -10,9 +9,9 @@
     --hover-text: #0d6efd;
     --active-bg: #084298;
     --active-text: #ffffff;
-    --hover-bg: #f3f6ff;
-    --hover-text: #0d6efd;
     --body-bg: #f6f9ff;
+    --active-sidebar: #e0e8ff;
+    --active-table: #f0f8ff;
 }
 
 body {
@@ -34,40 +33,43 @@ body {
     transition: all 0.3s ease-in-out;
 }
 
+@media (max-width:960px) {
+    .main {
+        margin-left: 0;
+    }
+}
+
 .main.full-width {
     margin-left: 0;
 }
 
-.breadcrumb-container {
-    padding: 10px 0;
-}
-
 .custom-breadcrumb {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    font-size: 18px;
-}
-
-.custom-breadcrumb li {
-    color: var(--breadcrumb-text);
-    margin-right: 8px;
-    position: relative;
+    margin: 20px;
 }
 
 .custom-breadcrumb li:not(:last-child)::after {
     content: "/";
-    margin-left: 8px;
-    color: var(--breadcrumb-separator);
+    margin: 8px;
+    color: var(--primary-text);
+    font-size: 18px;
 }
 
 .custom-breadcrumb li a {
     text-decoration: none;
-    color: var(--breadcrumb-text);
+    color: var(--active-bg);
+    font-size: 18px;
 }
 
 .custom-breadcrumb li.active {
-    color: var(--breadcrumb-active);
+    color: var(--primary-text);
     font-weight: 500;
+    font-size: 18px;
+}
+
+.table-active {
+    background-color: var(--active-table);
+}
+
+.p-datatable-header {
+    padding: 0.5rem 0;
 }

@@ -31,12 +31,9 @@ export class RegistrationComponent {
         next: (result: any) => {
           if (result) {
             this.router.navigate(['/']);
-          } else {
-            console.log(result.message);
           }
         },
         error: (err) => {
-          console.log("Error Response 👉", err);
           if (err.error && err.error.message) {
             alert(err.error.message);
           } else {

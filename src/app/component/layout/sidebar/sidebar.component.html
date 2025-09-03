@@ -1,63 +1,36 @@
 <aside id="sidebar" class="sidebar">
-
     <ul class="sidebar-nav list-unstyled" id="sidebar-nav">
+        <ng-container *ngFor="let item of sidebar">
 
-        <li class="nav-item">
-            <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">
-                <i class="bi bi-grid"></i>
-                <span>Dashboard</span>
-            </a>
-        </li>
+            <!-- Parent links without child -->
+            <li class="nav-item" *ngIf="!item.childscreen">
+                <a class="nav-link" [routerLink]="item.route" routerLinkActive="active"
+                    [routerLinkActiveOptions]="{ exact: true }">
+                    <i class="bi" [ngClass]="item.icon"></i>
+                    <span>{{ item.screen }}</span>
+                </a>
+            </li>
 
-        <li class="nav-item">
-            <a class="nav-link collapsed" data-bs-toggle="collapse" href="#components-nav" role="button"
-                aria-expanded="false">
-                <i class="bi bi-menu-button-wide"></i><span>Components</span>
-                <i class="bi bi-chevron-right ms-auto arrow-icon"></i>
-            </a>
-            <ul class="collapse nav flex-column ms-4" id="components-nav" data-bs-parent="#sidebar-nav">
-                <li>
-                    <a class="nav-link" routerLink="/buttons" routerLinkActive="active"><i class="bi bi-circle"></i>
-                        Buttons</a>
-                </li>
-                <li>
-                    <a class="nav-link" routerLink="/cards" routerLinkActive="active"><i class="bi bi-circle"></i>
-                        Cards</a>
-                </li>
-            </ul>
-        </li>
+            <!-- Parent links with child -->
+            <li class="nav-item" *ngIf="item.childscreen">
+                <a class="nav-link collapsed" data-bs-toggle="collapse" [attr.href]="'#' + item.screen" role="button"
+                    aria-expanded="false">
+                    <i class="bi" [ngClass]="item.icon"></i>
+                    <span>{{ item.screen }}</span>
+                    <i class="bi bi-chevron-right ms-auto arrow-icon"></i>
+                </a>
 
-        <li class="nav-item">
-            <a class="nav-link collapsed" data-bs-toggle="collapse" href="#forms-nav" role="button"
-                aria-expanded="false">
-                <i class="bi bi-journal-text"></i><span>Forms</span>
-                <i class="bi bi-chevron-right ms-auto arrow-icon"></i>
-            </a>
-            <ul class="collapse nav flex-column ms-4" id="forms-nav" data-bs-parent="#sidebar-nav">
-                <li>
-                    <a class="nav-link" routerLink="/form-elements" routerLinkActive="active"><i
-                            class="bi bi-circle"></i> Form Elements</a>
-                </li>
-                <li>
-                    <a class="nav-link" routerLink="/form-layouts" routerLinkActive="active"><i
-                            class="bi bi-circle"></i> Form Layouts</a>
-                </li>
-            </ul>
-        </li>
+                <ul class="collapse nav flex-column ms-4" [id]="item.screen" data-bs-parent="#sidebar-nav">
+                    <li *ngFor="let child of item.childscreen">
+                        <a class="nav-link" [routerLink]="child.route" routerLinkActive="active"
+                            [routerLinkActiveOptions]="{ exact: true }">
+                            <i class="bi" [ngClass]="child.icon"></i>
+                            <span>{{ child.screen }}</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
-        <li class="nav-item">
-            <a class="nav-link" routerLink="/users" routerLinkActive="active">
-                <i class="bi bi-people"></i>
-                <span>Users</span>
-            </a>
-        </li>
-
-        <li class="nav-item">
-            <a class="nav-link" routerLink="/logout" routerLinkActive="active">
-                <i class="bi bi-box-arrow-right"></i>
-                <span>Logout</span>
-            </a>
-        </li>
-
+        </ng-container>
     </ul>
 </aside>
