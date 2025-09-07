@@ -13,6 +13,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import { DropdownModule } from 'primeng/dropdown';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { BadgeModule } from 'primeng/badge';
+import { DialogModule } from 'primeng/dialog';
 
 import { DashboardComponent } from './component/dashboard/dashboard.component';
 import { HeaderComponent } from './component/layout/header/header.component';
@@ -27,17 +28,21 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from './services/auth/auth.service';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { AuthInterceptor } from './interceptor/auth.interceptor';
+import { CapitalizePipe } from './pipe/capitalize/capitalize.pipe';
+import { TagsComponent } from './component/tags/tags.component';
 
 @NgModule({
   declarations: [
     AppComponent,
+    CapitalizePipe,
     DashboardComponent,
     HeaderComponent,
     FooterComponent,
     SidebarComponent,
     LoginComponent,
     RegistrationComponent,
-    MailComponent
+    MailComponent,
+    TagsComponent
   ],
   imports: [
     HttpClientModule,
@@ -55,7 +60,8 @@ import { AuthInterceptor } from './interceptor/auth.interceptor';
     TooltipModule,
     DropdownModule,
     MultiSelectModule,
-    BadgeModule
+    BadgeModule,
+    DialogModule 
   ],
   providers: [AuthService, {
     provide: HTTP_INTERCEPTORS,
