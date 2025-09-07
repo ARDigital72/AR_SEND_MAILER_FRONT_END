@@ -1,0 +1,119 @@
+<ul class="custom-breadcrumb d-flex list-unstyled">
+    <li><a href="#">Home</a></li>
+    <li class="active">Tag</li>
+</ul>
+<p-table [value]="AllTagsList" dataKey="_id" [expandedRowKeys]="expandedRows" styleClass="tags-table">
+    <ng-template pTemplate="caption">
+        <div class="d-flex align-items-end p-2 bg-light rounded">
+            <button pButton icon="pi pi-plus" label="Add Tag" class="btn btn-primary ms-auto"
+                (click)="openAddDialog()"></button>
+        </div>
+    </ng-template>
+   
+    <ng-template pTemplate="header">
+        <tr>
+            <th>#</th>
+            <th>Tag Name</th>
+            <th>Tag Color</th>
+            <th style="width: 120px;">Actions</th>
+        </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-tag let-rowIndex="rowIndex" let-expanded="expanded">
+        <tr>
+            <td>{{rowIndex + 1}}</td>
+            <td>{{ tag.tags_name }}</td>
+            <td>
+                <span class="badge px-3 py-1 rounded-pill" [ngStyle]="{'background': tag.tags_color, 'color': '#fff'}">
+                    {{ tag.tags_color }}
+                </span>
+            </td>
+            <td *ngIf="!expandedRows[tag._id]">
+                <button type="button" class="btn text-primary me-1" [disabled]="tag.assign_to !== 'user'"
+                    (click)="onEditRow(tag)">
+                    <i class="pi pi-pencil"></i>
+                </button>
+
+                <button type="button" class="btn text-danger" [disabled]="tag.assign_to !== 'user'"
+                    (click)="deleteTag(tag)">
+                    <i class="pi pi-trash"></i>
+                </button>
+            </td>
+            <td *ngIf="expandedRows[tag._id]">
+                <button type="button" class="btn text-success me-1" (click)="updateTag(tag)">
+                    <i class="pi pi-check"></i>
+                </button>
+
+                <button type="button" class="btn text-secondary" (click)="onCloseRow(tag)">
+                    <i class="pi pi-times"></i>
+                </button>
+            </td>
+        </tr>
+    </ng-template>
+
+    <ng-template pTemplate="rowexpansion" let-tag>
+        <tr class="expansion-row">
+            <td colspan="5" class="p-0">
+                <div class="expansion-content shadow-sm rounded-3">
+                    <h6 class="expansion-header mb-4">
+                        <i class="pi pi-pencil text-primary me-2"></i> Edit Tag Information
+                    </h6>
+                    <div class="row g-4">
+                        <!-- Tag Name -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">Tag Name</label>
+                            <div class="input-group input-group-sm rounded-pill">
+                                <span class="input-group-text bg-light border-0">
+                                    <i class="pi pi-tag text-primary"></i>
+                                </span>
+                                <input [(ngModel)]="tag.tags_name" type="text" class="form-control border-0 shadow-sm"
+                                    placeholder="Enter tag name" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">Tag Color</label>
+                            <div class="input-group input-group-sm rounded-pill">
+                                <span class="input-group-text bg-light border-0">
+                                    <i class="pi pi-palette text-primary"></i>
+                                </span>
+                                <input [(ngModel)]="tag.tags_color" type="color"
+                                    class="form-control form-control-color border-0 shadow-sm" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>
+
+<p-dialog header="Add New Tag" [(visible)]="displayAddDialog" [modal]="true" [closable]="true"
+    [style]="{width: '450px'}" [dismissableMask]="true" [baseZIndex]="10000" class="rounded-3 shadow-lg">
+    <div class="p-fluid">
+        <div class="mb-3">
+            <label class="form-label fw-semibold text-muted">Tag Name</label>
+            <div class="input-group input-group-sm rounded-pill">
+                <span class="input-group-text bg-light border-0">
+                    <i class="pi pi-tag text-primary"></i>
+                </span>
+                <input [(ngModel)]="newTag.tags_name" type="text" class="form-control border-0 shadow-sm"
+                    placeholder="Enter tag name" />
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold text-muted">Tag Color</label>
+            <div class="input-group input-group-sm rounded-pill">
+                <span class="input-group-text bg-light border-0">
+                    <i class="pi pi-palette text-primary"></i>
+                </span>
+                <input [(ngModel)]="newTag.tags_color" type="color"
+                    class="form-control form-control-color border-0 shadow-sm" />
+            </div>
+        </div>
+    </div>
+    <ng-template pTemplate="footer">
+        <button pButton label="Cancel" icon="pi pi-times" class="p-button-text text-secondary"
+            (click)="displayAddDialog=false"></button>
+        <button pButton label="Save" icon="pi pi-check" class="p-button-text btn-primary" (click)="addTag()"></button>
+    </ng-template>
+</p-dialog>

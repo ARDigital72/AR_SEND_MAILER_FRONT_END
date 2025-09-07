@@ -6,6 +6,7 @@ import { RegistrationComponent } from './component/auth/registration/registratio
 import { AuthGuard } from './Guard/auth.guard';
 import { AlreadyAuthGuard } from './Guard/already/alreadyauth.guard';
 import { MailComponent } from './component/mail/mail.component';
+import { TagsComponent } from './component/tags/tags.component';
 
 const routes: Routes = [
   {
@@ -23,6 +24,10 @@ const routes: Routes = [
   }, {
     path: 'mail',
     component: MailComponent,
+    canActivate: [AuthGuard]
+  }, {
+    path: 'tags',
+    component: TagsComponent,
     canActivate: [AuthGuard]
   }
 ];
