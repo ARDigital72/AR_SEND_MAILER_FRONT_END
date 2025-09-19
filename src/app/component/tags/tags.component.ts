@@ -77,8 +77,7 @@ export class TagsComponent implements OnInit {
       }
     });
   }
-
-
+  
   onEditRow(tag: any) {
     this.expandedRows = {};
     this.expandedRows[tag._id] = true;

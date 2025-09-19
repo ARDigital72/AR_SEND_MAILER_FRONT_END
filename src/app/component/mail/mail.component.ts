@@ -24,9 +24,7 @@ export class MailComponent implements OnInit {
     { label: 'Active', value: true },
     { label: 'Inactive', value: false }
   ];
-  selectedMails: any
-  editingRow: any = null;
-  editableMail: any = {};
+  selectedMails: any;
   constructor(private mailServices: MailService) { }
 
   ngOnInit(): void {
@@ -46,32 +44,66 @@ export class MailComponent implements OnInit {
 
   deleteSelected() {
     if (this.selectedMails.length) {
-      this.MailData = this.MailData.filter((item: any) => !this.selectedMails.includes(item));
-      this.selectedMails = [];
+      const ids = this.selectedMails.map((item: any) => item._id);
+      this.mailServices.MultiDeleteMail(ids).subscribe({
+        next: (result: any) => {
+          this.getmaildata()
+        },
+        error: (err) => {
+          if (err.error && err.error.message) {
+            alert(err.error.message);
+          } else {
+            alert("please try again!");
+          }
+        }
+      });
     }
   }
 
   deleteMail(mail: Mail) {
-    this.MailData = this.MailData.filter((item: any) => item._id !== mail._id);
+    console.log(mail._id)
+    let data = { 'id': mail._id }
+    this.mailServices.Deletemail(data).subscribe({
+      next: (result: any) => {
+        this.getmaildata()
+      },
+      error: (err) => {
+        if (err.error && err.error.message) {
+          alert(err.error.message);
+        } else {
+          alert("please try again!");
+        }
+      }
+    });
   }
 
   toggleStatus(mail: Mail) {
-    mail.status = !mail.status;
-  }
-
-  editRow(mail: any) {
-    this.editingRow = mail;
-    this.editableMail = { ...mail };
+    const data = {
+      id: mail._id,
+      status: !mail.status
+    }
+    this.mailServices.UpdateStatusMail(data).subscribe({
+      next: (result: any) => {
+        this.getmaildata()
+      },
+      error: (err) => {
+        if (err.error && err.error.message) {
+          alert(err.error.message);
+        } else {
+          alert("please try again!");
+        }
+      }
+    });
   }
 
   saveRow(mail: any) {
-    Object.assign(mail, this.editableMail);
-    this.editingRow = null;
-    this.editableMail = {};
   }
 
-  cancelEdit() {
-    this.editingRow = null;
-    this.editableMail = {};
+  toggleRow(mail: any) {
+    console.log(mail)
+  }
+
+  cancelEdit(){
+    console.log('okoko')
   }
 }

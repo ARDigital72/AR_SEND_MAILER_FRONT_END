@@ -1,0 +1,93 @@
+<!-- Breadcrumb -->
+<ul class="custom-breadcrumb d-flex list-unstyled mb-3">
+    <li><a href="#">Home</a></li>
+    <li class="active">Area</li>
+</ul>
+
+<!-- Area Table -->
+<p-table #dt [value]="AllAreaList" dataKey="_id" [(selection)]="selectedAreas" [paginator]="true" [rows]="5"
+    [rowsPerPageOptions]="[5,10,20]" [globalFilterFields]="['city_name','state_name','status']"
+    [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    [expandedRowKeys]="expandedRows" styleClass="area-table shadow-sm rounded">
+
+    <!-- Caption -->
+    <ng-template pTemplate="caption">
+        <div class="d-flex align-items-center justify-content-between p-2 bg-light rounded">
+            <div class="position-relative" style="width: 280px;">
+                <i class="pi pi-search text-muted position-absolute top-50 start-0 translate-middle-y ms-2"></i>
+                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search mail ID or status..."
+                    class="form-control ps-5" />
+            </div>
+            <button pButton icon="pi pi-trash" label="Delete" class="btn btn-danger" [disabled]="!selectedAreas.length"
+                (click)="MultiDelete()"></button>
+        </div>
+    </ng-template>
+
+    <!-- Header -->
+    <ng-template pTemplate="header">
+        <tr>
+            <th style="width: 3rem">
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+            </th>
+            <th pSortableColumn="city_name">City <p-sortIcon field="city_name"></p-sortIcon></th>
+            <th pSortableColumn="state_name">State <p-sortIcon field="state_name"></p-sortIcon></th>
+            <th pSortableColumn="status">Status <p-sortIcon field="status"></p-sortIcon></th>
+            <th style="width: 120px;">Actions</th>
+        </tr>
+    </ng-template>
+
+    <!-- Body -->
+    <ng-template pTemplate="body" let-area let-expanded="expanded">
+        <tr>
+            <td>
+                <p-tableCheckbox [value]="area"></p-tableCheckbox>
+            </td>
+            <td>{{ area.city_name }}</td>
+            <td>{{ area.state_name }}</td>
+            <td>
+                <button type="button" [class]="area.status ? 'btn btn-success' : 'btn btn-secondary'"
+                    (click)="toggleStatus(area)">
+                    <i [class]="area.status ? 'pi pi-check-circle me-1' : 'pi pi-minus-circle me-1'"></i>
+                    {{ area.status ? 'Active' : 'Inactive' }}
+                </button>
+            </td>
+            <td *ngIf="!expandedRows[area._id]">
+                <button type="button" class="btn text-primary me-1" (click)="onEditRow(area)">
+                    <i class="pi pi-pencil"></i>
+                </button>
+                <button type="button" class="btn text-danger" (click)="deleteArea(area)">
+                    <i class="pi pi-trash"></i>
+                </button>
+            </td>
+            <td *ngIf="expandedRows[area._id]">
+                <button type="button" class="btn text-success me-1" (click)="updateArea(area)">
+                    <i class="pi pi-check"></i>
+                </button>
+                <button type="button" class="btn text-secondary" (click)="onCloseRow(area)">
+                    <i class="pi pi-times"></i>
+                </button>
+            </td>
+        </tr>
+    </ng-template>
+
+    <!-- Expansion Row -->
+    <ng-template pTemplate="rowexpansion" let-area>
+        <tr>
+            <td colspan="5">
+                <div class="p-3 bg-white shadow-sm rounded">
+                    <h6 class="mb-3"><i class="pi pi-pencil text-primary me-2"></i>Edit Area</h6>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">City</label>
+                            <input [(ngModel)]="area.city_name" type="text" class="form-control shadow-sm" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">State</label>
+                            <input [(ngModel)]="area.state_name" type="text" class="form-control shadow-sm" />
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>

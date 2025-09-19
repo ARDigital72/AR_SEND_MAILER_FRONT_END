@@ -7,6 +7,8 @@ import { AuthGuard } from './Guard/auth.guard';
 import { AlreadyAuthGuard } from './Guard/already/alreadyauth.guard';
 import { MailComponent } from './component/mail/mail.component';
 import { TagsComponent } from './component/tags/tags.component';
+import { AreaComponent } from './component/area/area.component';
+import { AddAreaComponent } from './component/area/add-area/add-area.component';
 
 const routes: Routes = [
   {
@@ -28,6 +30,14 @@ const routes: Routes = [
   }, {
     path: 'tags',
     component: TagsComponent,
+    canActivate: [AuthGuard]
+  }, {
+    path: 'addarea',
+    component: AddAreaComponent,
+    canActivate: [AuthGuard]
+  },{
+    path: 'area',
+    component: AreaComponent,
     canActivate: [AuthGuard]
   }
 ];

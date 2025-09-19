@@ -30,6 +30,8 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { AuthInterceptor } from './interceptor/auth.interceptor';
 import { CapitalizePipe } from './pipe/capitalize/capitalize.pipe';
 import { TagsComponent } from './component/tags/tags.component';
+import { AreaComponent } from './component/area/area.component';
+import { AddAreaComponent } from './component/area/add-area/add-area.component';
 
 @NgModule({
   declarations: [
@@ -42,7 +44,9 @@ import { TagsComponent } from './component/tags/tags.component';
     LoginComponent,
     RegistrationComponent,
     MailComponent,
-    TagsComponent
+    TagsComponent,
+    AreaComponent,
+    AddAreaComponent
   ],
   imports: [
     HttpClientModule,

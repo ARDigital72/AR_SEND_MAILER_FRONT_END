@@ -26,6 +26,9 @@
             <th pSortableColumn="mail_ID" class="sortable-header">
                 Mail ID <p-sortIcon field="mail_ID"></p-sortIcon>
             </th>
+            <th pSortableColumn="area.city_name" class="sortable-header">
+                Area <p-sortIcon field="area.city_name"></p-sortIcon>
+            </th>
             <th pSortableColumn="status" class="sortable-header">
                 Status <p-sortIcon field="status"></p-sortIcon>
                 <p-columnFilter type="boolean" field="status" display="menu" [showOperator]="false"
@@ -40,15 +43,13 @@
             <th style="width: 120px;">Actions</th>
         </tr>
     </ng-template>
-    <ng-template pTemplate="body" let-cust let-rowIndex="rowIndex">
-        <tr [ngClass]="{'table-active editing-row': editingRow === cust}">
+    <ng-template pTemplate="body" let-cust>
+        <tr>
             <td><p-tableCheckbox [value]="cust"></p-tableCheckbox></td>
-            <td *ngIf="editingRow !== cust">{{ cust.mail_ID }}</td>
-            <td *ngIf="editingRow === cust">
-                <input [(ngModel)]="editableMail.mail_ID" type="text" class="form-control form-control-sm"
-                    placeholder="Enter Mail ID" />
+            <td>{{ cust.mail_ID }} <i class="pi pi-tag" *ngIf="cust.tag"
+                    [ngStyle]="{ 'color': cust.tag.tags_color }"></i></td>
+            <td>{{ cust.area ? (cust.area.city_name | capitalize) + ', ' + (cust.area.state_name | capitalize) : '--' }}
             </td>
-
             <td>
                 <button type="button" [class]="cust.status ? 'btn btn-success' : 'btn btn-secondary'"
                     (click)="toggleStatus(cust)">
@@ -57,8 +58,9 @@
                 </button>
             </td>
             <td>
-                <ng-container *ngIf="editingRow !== cust">
-                    <button type="button" class="btn text-primary" (click)="editRow(cust)" title="Edit">
+                <!-- Normal state -->
+                <ng-container *ngIf="!dt.isRowExpanded(cust)">
+                    <button type="button" class="btn text-primary" (click)="dt.toggleRow(cust)" title="Edit">
                         <i class="pi pi-pencil"></i>
                     </button>
                     <button type="button" class="btn text-danger" (click)="deleteMail(cust)" title="Delete">
@@ -66,15 +68,83 @@
                     </button>
                 </ng-container>
 
-                <div class="d-flex" *ngIf="editingRow === cust">
-                    <button type="button" class="btn text-success" (click)="saveRow(cust)">
-                        <i class="pi pi-check me-1"></i>
+                <!-- Expanded state -->
+                <ng-container *ngIf="dt.isRowExpanded(cust)">
+                    <button type="button" class="btn text-success" (click)="saveRow(cust)" title="Save">
+                        <i class="pi pi-check"></i>
                     </button>
-                    <button type="button" class="btn text-danger" (click)="cancelEdit()">
-                        <i class="pi pi-times me-1"></i>
+                    <button type="button" class="btn text-danger" (click)="dt.toggleRow(cust)" title="Cancel">
+                        <i class="pi pi-times"></i>
                     </button>
+                </ng-container>
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="rowexpansion" let-cust>
+        <tr class="expansion-row">
+            <td colspan="5" class="p-0">
+                <div class="expansion-content shadow-sm rounded-3">
+                    <h6 class="expansion-header mb-4">
+                        <i class="pi pi-pencil text-primary me-2"></i> Edit Mail Information
+                    </h6>
+                    <div class="row g-4">
+                        <!-- Email -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">Email ID</label>
+                            <div class="input-group input-group-sm rounded-pill">
+                                <span class="input-group-text bg-light border-0">
+                                    <i class="pi pi-envelope text-primary"></i>
+                                </span>
+                                <input [(ngModel)]="cust.mail_ID" type="text" class="form-control border-0 shadow-sm"
+                                    placeholder="Enter email address" />
+                            </div>
+                        </div>
+
+                        <!-- Tag -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">Tag</label>
+                            <div class="input-group input-group-sm rounded-pill">
+                                <span class="input-group-text bg-light border-0">
+                                    <i class="pi pi-tag text-primary"></i>
+                                </span>
+                                <input *ngIf="cust.tag" [(ngModel)]="cust.tag.tag_name" type="text"
+                                    class="form-control border-0 shadow-sm" placeholder="Enter tag name" />
+                                <input *ngIf="!cust.tag" type="text" class="form-control border-0 shadow-sm"
+                                    placeholder="Enter tag name" (ngModelChange)="cust.tag = { tag_name: $event }" />
+                            </div>
+                        </div>
+
+                        <!-- City -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">City</label>
+                            <div class="input-group input-group-sm rounded-pill">
+                                <span class="input-group-text bg-light border-0">
+                                    <i class="pi pi-map-marker text-primary"></i>
+                                </span>
+                                <input *ngIf="cust.area" [(ngModel)]="cust.area.city_name" type="text"
+                                    class="form-control border-0 shadow-sm" placeholder="Enter city" />
+                                <input *ngIf="!cust.area" type="text" class="form-control border-0 shadow-sm"
+                                    placeholder="Enter city" (ngModelChange)="cust.area = { city_name: $event }" />
+                            </div>
+                        </div>
+
+                        <!-- State -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-muted">State</label>
+                            <div class="input-group input-group-sm rounded-pill">
+                                <span class="input-group-text bg-light border-0">
+                                    <i class="pi pi-globe text-primary"></i>
+                                </span>
+                                <input *ngIf="cust.area" [(ngModel)]="cust.area.state_name" type="text"
+                                    class="form-control border-0 shadow-sm" placeholder="Enter state" />
+                                <input *ngIf="!cust.area" type="text" class="form-control border-0 shadow-sm"
+                                    placeholder="Enter state" (ngModelChange)="cust.area = { state_name: $event }" />
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </td>
         </tr>
     </ng-template>
+
 </p-table>

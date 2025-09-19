@@ -1,0 +1,21 @@
+.form-control-sm:focus {
+    box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15) !important;
+    border-color: #86b7fe;
+}
+
+.form-control-sm.is-valid {
+    border-left: 3px solid #198754 !important;
+}
+
+.form-control-sm.is-invalid {
+    border-left: 3px solid #dc3545 !important;
+}
+
+.row[formGroupName] {
+    transition: all 0.2s ease;
+}
+
+.row[formGroupName]:hover {
+    background-color: #f0f4f8 !important;
+    transform: translateY(-0.5px);
+}

@@ -1,0 +1,83 @@
+<div class="container mt-3">
+    <div class="d-flex justify-content-end align-items-center mb-3 sticky-top bg-white p-2 border-bottom z-3">
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-primary btn-sm d-flex align-items-center px-2 py-2"
+                (click)="addArea()">
+                <i class="pi pi-plus me-1" style="font-size: 0.8rem;"></i>Add Row
+            </button>
+            <button type="submit" class="btn btn-success btn-sm d-flex align-items-center px-2 py-2"
+                (click)="onSubmit()">
+                <i class="pi pi-check me-1" style="font-size: 0.8rem;"></i>Save
+            </button>
+        </div>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-3">
+            <form [formGroup]="areaForm">
+                <div formArrayName="areas">
+                    <div class="row mb-2 px-2" style="font-size: 0.8rem;">
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold text-secondary">CITY</label>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold text-secondary">STATE</label>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label fw-semibold text-secondary">ACTION</label>
+                        </div>
+                    </div>
+                    <div *ngFor="let area of areas.controls; let i = index" [formGroupName]="i"
+                        class="row mb-2 align-items-center p-2 rounded-2" [ngClass]="{
+                 'bg-light': i % 2 === 0,
+                 'border-start border-3 border-primary': area.dirty && area.valid
+               }">
+                        <div class="col-md-5">
+                            <div class="form-group mb-0">
+                                <input type="text" formControlName="cityName" placeholder="City name..."
+                                    class="form-control form-control-sm border-0 bg-white shadow-sm p-2" [ngClass]="{
+                         'is-invalid': area.get('cityName')?.invalid && (area.get('cityName')?.touched || area.get('cityName')?.dirty),
+                         'is-valid': area.get('cityName')?.valid && area.get('cityName')?.dirty
+                       }" />
+                                <div class="invalid-feedback small fw-medium mt-1"
+                                    *ngIf="area.get('cityName')?.invalid && (area.get('cityName')?.touched || area.get('cityName')?.dirty)">
+                                    <i class="pi pi-exclamation-triangle me-1" style="font-size: 0.7rem;"></i>Required
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="form-group mb-0">
+                                <input type="text" formControlName="stateName" placeholder="State name..."
+                                    class="form-control form-control-sm border-0 bg-white shadow-sm p-2" [ngClass]="{
+                         'is-invalid': area.get('stateName')?.invalid && (area.get('stateName')?.touched || area.get('stateName')?.dirty),
+                         'is-valid': area.get('stateName')?.valid && area.get('stateName')?.dirty
+                       }" />
+                                <div class="invalid-feedback small fw-medium mt-1"
+                                    *ngIf="area.get('stateName')?.invalid && (area.get('stateName')?.touched || area.get('stateName')?.dirty)">
+                                    <i class="pi pi-exclamation-triangle me-1" style="font-size: 0.7rem;"></i>Required
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <button type="button"
+                                class="btn btn-outline-danger btn-sm d-flex align-items-center justify-content-center mx-auto px-2 py-2"
+                                (click)="removeArea(i)" [disabled]="areas.length === 1"
+                                style="font-size: 0.75rem; min-width: 80px;">
+                                <i class="pi pi-times me-1" style="font-size: 0.7rem;"></i>Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div *ngIf="areas.length === 0" class="text-center py-4 text-muted">
+                <i class="pi pi-table" style="font-size: 1.5rem;"></i>
+                <p class="small mb-0 mt-1">No areas added yet</p>
+            </div>
+        </div>
+    </div>
+    <div class="mt-2 text-end">
+        <span class="text-muted small">
+            Total:
+            <span class="badge bg-secondary bg-opacity-25 text-secondary">{{ areas.length }}</span>
+        </span>
+    </div>
+</div>
