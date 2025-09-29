@@ -1,0 +1,90 @@
+<ul class="custom-breadcrumb d-flex list-unstyled">
+    <li><a href="#">Home</a></li>
+    <li class="active">Status</li>
+</ul>
+<p-table #dt [value]="StatusData" [paginator]="true" [rows]="5" [rowsPerPageOptions]="[5,10,20]"
+    [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    styleClass="mail-table" [globalFilterFields]="['user_ID.username','user_ID.email_id']" [scrollable]="true">
+
+    <!-- Caption: Search Input -->
+    <ng-template pTemplate="caption">
+        <div class="d-flex align-items-center justify-content-between p-2 bg-light rounded">
+            <div class="position-relative" style="width: 280px;">
+                <i class="pi pi-search text-muted position-absolute top-50 start-0 translate-middle-y ms-2"></i>
+                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search mail ID or status..."
+                    class="form-control ps-5" />
+            </div>
+        </div>
+    </ng-template>
+
+    <!-- Table Header -->
+    <ng-template pTemplate="header">
+        <tr>
+            <th style="min-width: 60px;" pSortableColumn="number" rowspan="2" pFrozenColumn>No.</th>
+            <th style="min-width: 250px;" pSortableColumn="user_ID.username" rowspan="2" pFrozenColumn>
+                Username <p-sortIcon field="user_ID.username"></p-sortIcon>
+            </th>
+            <th style="min-width: 300px;" pSortableColumn="user_ID.email_id" rowspan="2">
+                Email <p-sortIcon field="user_ID.email_id"></p-sortIcon>
+            </th>
+            <th style="min-width: 200px;" pSortableColumn="user_ID.plans" rowspan="2">
+                Plan <p-sortIcon field="user_ID.plans"></p-sortIcon>
+                <p-columnFilter field="user_ID.plans" display="menu" [showOperator]="false" [showMatchModes]="false"
+                    [showAddButton]="false" [showClearButton]="true">
+                    <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                        <p-dropdown [options]="plans" [ngModel]="value" (onChange)="filter($event.value)"
+                            placeholder="Select Plan" appendTo="body">
+                        </p-dropdown>
+                    </ng-template>
+                </p-columnFilter>
+            </th>
+            <th colspan="7" class="text-center">Status</th>
+            <th colspan="9" class="text-center">Active</th>
+        </tr>
+        <tr>
+            <th style="min-width: 60px;">200</th>
+            <th style="min-width: 60px;">400</th>
+            <th style="min-width: 60px;">402</th>
+            <th style="min-width: 60px;">403</th>
+            <th style="min-width: 60px;">404</th>
+            <th style="min-width: 60px;">500</th>
+            <th style="min-width: 60px;">1</th>
+            <th style="min-width: 60px;">2</th>
+            <th style="min-width: 60px;">3</th>
+            <th style="min-width: 60px;">4</th>
+            <th style="min-width: 60px;">5</th>
+            <th style="min-width: 60px;">6</th>
+            <th style="min-width: 60px;">7</th>
+            <th style="min-width: 60px;">8</th>
+            <th style="min-width: 60px;">9</th>
+            <th style="min-width: 60px;">10</th>
+        </tr>
+    </ng-template>
+
+    <!-- Table Body -->
+    <ng-template pTemplate="body" let-cust let-rowIndex="rowIndex">
+        <tr>
+            <td pFrozenColumn>{{ rowIndex + 1 }}</td>
+            <td pFrozenColumn>{{ cust.user_ID.username }}</td>
+            <td>{{ cust.user_ID.email_id }}</td>
+            <td>{{ cust.user_ID.plans }}</td>
+            <td><p-radioButton name="status-{{rowIndex}}" [value]="200" [(ngModel)]="cust.status_code" (onClick)="onStatusChange(cust._id, 200)" /></td>
+            <td><p-radioButton name="status-{{rowIndex}}" [value]="400" [(ngModel)]="cust.status_code" (onClick)="onStatusChange(cust._id, 400)" /></td>
+            <td><p-radioButton name="status-{{rowIndex}}" [value]="402" [(ngModel)]="cust.status_code" (onClick)="onStatusChange(cust._id, 402)" /></td>
+            <td><p-radioButton name="status-{{rowIndex}}" [value]="403" [(ngModel)]="cust.status_code" (onClick)="onStatusChange(cust._id, 403)" /></td>
+            <td><p-radioButton name="status-{{rowIndex}}" [value]="404" [(ngModel)]="cust.status_code" (onClick)="onStatusChange(cust._id, 404)" /></td>
+            <td><p-radioButton name="status-{{rowIndex}}" [value]="500" [(ngModel)]="cust.status_code" (onClick)="onStatusChange(cust._id, 500)" /></td>
+            <td><p-checkbox  name="days-{{rowIndex}}" [value]="1" [(ngModel)]="cust.screens" (onChange)="onScreenAssign(cust._id, 1)"/></td>
+            <td><p-checkbox  name="days-{{rowIndex}}" [value]="2" [(ngModel)]="cust.screens" (onChange)="onScreenAssign(cust._id, 2)"/></td>
+            <td><p-checkbox  name="days-{{rowIndex}}" [value]="3" [(ngModel)]="cust.screens" (onChange)="onScreenAssign(cust._id, 3)"/></td>
+            <td><p-checkbox  name="days-{{rowIndex}}" [value]="4" [(ngModel)]="cust.screens" (onChange)="onScreenAssign(cust._id, 4)"/></td>
+            <td><p-checkbox  name="days-{{rowIndex}}" [value]="5" [(ngModel)]="cust.screens" (onChange)="onScreenAssign(cust._id, 5)"/></td>
+            <td><p-checkbox  name="days-{{rowIndex}}" [value]="6" [(ngModel)]="cust.screens" (onChange)="onScreenAssign(cust._id, 6)"/></td>
+            <td><p-checkbox  name="days-{{rowIndex}}" [value]="7" [(ngModel)]="cust.screens" (onChange)="onScreenAssign(cust._id, 7)"/></td>
+            <td><p-checkbox  name="days-{{rowIndex}}" [value]="8" [(ngModel)]="cust.screens" (onChange)="onScreenAssign(cust._id, 8)"/></td>
+            <td><p-checkbox  name="days-{{rowIndex}}" [value]="9" [(ngModel)]="cust.screens" (onChange)="onScreenAssign(cust._id, 9)"/></td>
+            <td><p-checkbox  name="days-{{rowIndex}}" [value]="10" [(ngModel)]="cust.screens" (onChange)="onScreenAssign(cust._id, 10)"/></td>
+        </tr>
+    </ng-template>
+
+</p-table>

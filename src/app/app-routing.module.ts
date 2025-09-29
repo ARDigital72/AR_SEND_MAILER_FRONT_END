@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { createComponent, NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { DashboardComponent } from './component/dashboard/dashboard.component';
 import { LoginComponent } from './component/auth/login/login.component';
@@ -9,10 +9,18 @@ import { MailComponent } from './component/mail/mail.component';
 import { TagsComponent } from './component/tags/tags.component';
 import { AreaComponent } from './component/area/area.component';
 import { AddAreaComponent } from './component/area/add-area/add-area.component';
+import { AddMailComponent } from './component/mail/add-mail/add-mail.component';
+import { StatusComponent } from './component/status/status.component';
+import { TemplateComponent } from './component/template/template.component';
+import { CreateTemplateComponent } from './component/template/create-template/create-template.component';
 
 const routes: Routes = [
   {
     path: '',
+    redirectTo: 'login',
+    pathMatch:'full'
+  }, {
+    path: 'login',
     component: LoginComponent,
     canActivate: [AlreadyAuthGuard]
   }, {
@@ -22,6 +30,10 @@ const routes: Routes = [
   }, {
     path: 'dashboard',
     component: DashboardComponent,
+    canActivate: [AuthGuard]
+  }, {
+    path: 'addmail',
+    component: AddMailComponent,
     canActivate: [AuthGuard]
   }, {
     path: 'mail',
@@ -35,9 +47,21 @@ const routes: Routes = [
     path: 'addarea',
     component: AddAreaComponent,
     canActivate: [AuthGuard]
-  },{
+  }, {
     path: 'area',
     component: AreaComponent,
+    canActivate: [AuthGuard]
+  },{
+    path: 'status',
+    component: StatusComponent,
+    canActivate: [AuthGuard]
+  },{
+    path: 'viewtemp',
+    component: TemplateComponent,
+    canActivate: [AuthGuard]
+  },{
+    path: 'createtemp',
+    component: CreateTemplateComponent,
     canActivate: [AuthGuard]
   }
 ];

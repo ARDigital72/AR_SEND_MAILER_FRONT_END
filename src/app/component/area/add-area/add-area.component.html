@@ -1,3 +1,9 @@
+<!-- Breadcrumb -->
+<ul class="custom-breadcrumb d-flex list-unstyled mb-3">
+    <li><a href="#">Home</a></li>
+    <li class="active">Add Area</li>
+</ul>
+
 <div class="container mt-3">
     <div class="d-flex justify-content-end align-items-center mb-3 sticky-top bg-white p-2 border-bottom z-3">
         <div class="d-flex gap-2">
@@ -33,26 +39,26 @@
                }">
                         <div class="col-md-5">
                             <div class="form-group mb-0">
-                                <input type="text" formControlName="cityName" placeholder="City name..."
+                                <input type="text" formControlName="city_name" placeholder="City name..."
                                     class="form-control form-control-sm border-0 bg-white shadow-sm p-2" [ngClass]="{
-                         'is-invalid': area.get('cityName')?.invalid && (area.get('cityName')?.touched || area.get('cityName')?.dirty),
-                         'is-valid': area.get('cityName')?.valid && area.get('cityName')?.dirty
+                         'is-invalid': area.get('city_name')?.invalid && (area.get('city_name')?.touched || area.get('city_name')?.dirty),
+                         'is-valid': area.get('city_name')?.valid && area.get('city_name')?.dirty
                        }" />
                                 <div class="invalid-feedback small fw-medium mt-1"
-                                    *ngIf="area.get('cityName')?.invalid && (area.get('cityName')?.touched || area.get('cityName')?.dirty)">
+                                    *ngIf="area.get('city_name')?.invalid && (area.get('city_name')?.touched || area.get('city_name')?.dirty)">
                                     <i class="pi pi-exclamation-triangle me-1" style="font-size: 0.7rem;"></i>Required
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-5">
                             <div class="form-group mb-0">
-                                <input type="text" formControlName="stateName" placeholder="State name..."
+                                <input type="text" formControlName="state_name" placeholder="State name..."
                                     class="form-control form-control-sm border-0 bg-white shadow-sm p-2" [ngClass]="{
-                         'is-invalid': area.get('stateName')?.invalid && (area.get('stateName')?.touched || area.get('stateName')?.dirty),
-                         'is-valid': area.get('stateName')?.valid && area.get('stateName')?.dirty
+                         'is-invalid': area.get('state_name')?.invalid && (area.get('state_name')?.touched || area.get('state_name')?.dirty),
+                         'is-valid': area.get('state_name')?.valid && area.get('state_name')?.dirty
                        }" />
                                 <div class="invalid-feedback small fw-medium mt-1"
-                                    *ngIf="area.get('stateName')?.invalid && (area.get('stateName')?.touched || area.get('stateName')?.dirty)">
+                                    *ngIf="area.get('state_name')?.invalid && (area.get('state_name')?.touched || area.get('state_name')?.dirty)">
                                     <i class="pi pi-exclamation-triangle me-1" style="font-size: 0.7rem;"></i>Required
                                 </div>
                             </div>

@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
 import { Table } from 'primeng/table';
 import { MailService } from 'src/app/services/mail/mail.service';
 
@@ -25,6 +26,12 @@ export class MailComponent implements OnInit {
     { label: 'Inactive', value: false }
   ];
   selectedMails: any;
+  editForm = new FormGroup({
+    mail_ID: new FormControl(''),
+    tag_name: new FormControl(''),
+    city_name: new FormControl(''),
+    state_name: new FormControl('')
+  });
   constructor(private mailServices: MailService) { }
 
   ngOnInit(): void {
@@ -97,13 +104,19 @@ export class MailComponent implements OnInit {
   }
 
   saveRow(mail: any) {
+    console.log(mail)
   }
 
   toggleRow(mail: any) {
     console.log(mail)
   }
 
-  cancelEdit(){
+  expandCustomer(cust:any) {
+    console.log('ok')
+    this.dt.toggleRow(cust);
+  }
+
+  cancelEdit() {
     console.log('okoko')
   }
 }

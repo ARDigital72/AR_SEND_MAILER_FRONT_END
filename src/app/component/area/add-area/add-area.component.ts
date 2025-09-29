@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { AreaService } from 'src/app/services/area/area.service';
 
 @Component({
   selector: 'app-add-area',
@@ -9,7 +11,7 @@ import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 export class AddAreaComponent {
   areaForm: FormGroup;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private areaServices:AreaService,private route:Router,private fb: FormBuilder) {
     this.areaForm = this.fb.group({
       areas: this.fb.array([this.createArea()])
     });
@@ -21,8 +23,8 @@ export class AddAreaComponent {
 
   createArea(): FormGroup {
     return this.fb.group({
-      cityName: ['', Validators.required],
-      stateName: ['', Validators.required]
+      city_name: ['', Validators.required],
+      state_name: ['', Validators.required]
     });
   }
 
@@ -36,7 +38,18 @@ export class AddAreaComponent {
 
   onSubmit() {
     if(this.areaForm.valid){
-      console.log(this.areaForm.value);
+      this.areaServices.MultiAddArea(this.areaForm.value).subscribe({
+      next: (result: any) => {
+        this.route.navigateByUrl('/area')
+      },
+      error: (err) => {
+        if (err.error && err.error.message) {
+          alert(err.error.message);
+        } else {
+          alert("please try again!");
+        }
+      }
+    });
     }else{
       this.areaForm.markAllAsTouched();
     }

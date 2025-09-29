@@ -1,0 +1,114 @@
+<!-- Breadcrumb -->
+<ul class="custom-breadcrumb d-flex list-unstyled mb-3">
+    <li><a href="#">Home</a></li>
+    <li class="active">Add Mail</li>
+</ul>
+
+<div class="container mt-3">
+    <div class="d-flex justify-content-end align-items-center mb-3 sticky-top bg-white p-2 border-bottom z-3">
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-primary btn-sm d-flex align-items-center px-2 py-2"
+                (click)="addMail()">
+                <i class="pi pi-plus me-1" style="font-size: 0.8rem;"></i>Add Row
+            </button>
+            <button type="submit" class="btn btn-success btn-sm d-flex align-items-center px-2 py-2"
+                (click)="onSubmit()">
+                <i class="pi pi-check me-1" style="font-size: 0.8rem;"></i>Save
+            </button>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-3">
+            <form [formGroup]="mailForm">
+                <div formArrayName="mails">
+                    <!-- Table Headers -->
+                    <div class="row mb-2 px-2" style="font-size: 0.8rem;">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold text-secondary">MAIL ID</label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold text-secondary">AREA</label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold text-secondary">TAG</label>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label fw-semibold text-secondary">ACTION</label>
+                        </div>
+                    </div>
+
+                    <!-- Rows -->
+                    <div *ngFor="let mail of mails.controls; let i = index" [formGroupName]="i"
+                        class="row mb-2 align-items-center p-2 rounded-2" [ngClass]="{
+              'bg-light': i % 2 === 0,
+              'border-start border-3 border-primary': mail.dirty && mail.valid
+            }">
+
+                        <!-- Mail ID -->
+                        <div class="col-md-4">
+                            <div class="form-group mb-0">
+                                <input type="text" formControlName="mail_ID" placeholder="Enter Mail ID..."
+                                    class="form-control form-control-sm border-0 bg-white shadow-sm p-2" [ngClass]="{
+                    'is-invalid': mail.get('mail_ID')?.invalid && (mail.get('mail_ID')?.touched || mail.get('mail_ID')?.dirty),
+                    'is-valid': mail.get('mail_ID')?.valid && mail.get('mail_ID')?.dirty
+                  }" />
+                                <div class="invalid-feedback small fw-medium mt-1"
+                                    *ngIf="mail.get('mail_ID')?.invalid && (mail.get('mail_ID')?.touched || mail.get('mail_ID')?.dirty)">
+                                    <i class="pi pi-exclamation-triangle me-1" style="font-size: 0.7rem;"></i>Required
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Area Dropdown -->
+                        <div class="col-md-3">
+                            <div class="form-group mb-0">
+                                <select formControlName="area"
+                                    class="form-select form-select-sm border-0 bg-white shadow-sm p-2">
+                                    <option value="">Select Area</option>
+                                    <option *ngFor="let area of areaList" [value]="area._id">{{ area.city_name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Tag Dropdown -->
+                        <div class="col-md-3">
+                            <div class="form-group mb-0">
+                                <select formControlName="tag" class="form-select form-select-sm border-0 bg-white shadow-sm p-2">
+                                    <option value="">Select Tag</option>
+                                    <option *ngFor="let tag of tagList" [value]="tag._id" >
+                                        {{ tag.tags_name }}
+                                        <i class="pi pi-tag text-primary"></i>
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Remove Button -->
+                        <div class="col-md-2 text-center">
+                            <button type="button"
+                                class="btn btn-outline-danger btn-sm d-flex align-items-center justify-content-center mx-auto px-2 py-2"
+                                (click)="removeMail(i)" [disabled]="mails.length === 1"
+                                style="font-size: 0.75rem; min-width: 80px;">
+                                <i class="pi pi-times me-1" style="font-size: 0.7rem;"></i>Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <div *ngIf="mails.length === 0" class="text-center py-4 text-muted">
+                <i class="pi pi-table" style="font-size: 1.5rem;"></i>
+                <p class="small mb-0 mt-1">No mails added yet</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-2 text-end">
+        <span class="text-muted small">
+            Total:
+            <span class="badge bg-secondary bg-opacity-25 text-secondary">{{ mails.length }}</span>
+        </span>
+    </div>
+</div>

@@ -14,6 +14,10 @@ export class AreaService {
     return this.http.get(this.apiURL + 'area/getarea')
   }
 
+  MultiAddArea(data: any) {
+    return this.http.post(this.apiURL + 'area/multiaddarea', data)
+  }
+
   DeleteArea(data: any) {
     return this.http.delete(this.apiURL + 'area/deletearea', { body: data })
   }

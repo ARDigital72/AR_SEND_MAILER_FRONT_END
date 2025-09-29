@@ -14,6 +14,8 @@ import { DropdownModule } from 'primeng/dropdown';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { BadgeModule } from 'primeng/badge';
 import { DialogModule } from 'primeng/dialog';
+import { RadioButtonModule } from 'primeng/radiobutton';
+import { CheckboxModule } from 'primeng/checkbox';
 
 import { DashboardComponent } from './component/dashboard/dashboard.component';
 import { HeaderComponent } from './component/layout/header/header.component';
@@ -32,6 +34,11 @@ import { CapitalizePipe } from './pipe/capitalize/capitalize.pipe';
 import { TagsComponent } from './component/tags/tags.component';
 import { AreaComponent } from './component/area/area.component';
 import { AddAreaComponent } from './component/area/add-area/add-area.component';
+import { AddMailComponent } from './component/mail/add-mail/add-mail.component';
+import { StatusComponent } from './component/status/status.component';
+import { ErrorsComponent } from './component/errors/errors.component';
+import { TemplateComponent } from './component/template/template.component';
+import { CreateTemplateComponent } from './component/template/create-template/create-template.component';
 
 @NgModule({
   declarations: [
@@ -46,7 +53,12 @@ import { AddAreaComponent } from './component/area/add-area/add-area.component';
     MailComponent,
     TagsComponent,
     AreaComponent,
-    AddAreaComponent
+    AddAreaComponent,
+    AddMailComponent,
+    StatusComponent,
+    ErrorsComponent,
+    TemplateComponent,
+    CreateTemplateComponent,
   ],
   imports: [
     HttpClientModule,
@@ -65,7 +77,9 @@ import { AddAreaComponent } from './component/area/add-area/add-area.component';
     DropdownModule,
     MultiSelectModule,
     BadgeModule,
-    DialogModule 
+    DialogModule,
+    RadioButtonModule,
+    CheckboxModule
   ],
   providers: [AuthService, {
     provide: HTTP_INTERCEPTORS,

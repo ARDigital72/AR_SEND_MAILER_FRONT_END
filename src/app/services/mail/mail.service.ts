@@ -14,8 +14,12 @@ export class MailService {
     return this.http.get(this.apiURL + 'mail/getemail')
   }
 
+  MultiAddMail(data:any){
+    return this.http.post(this.apiURL + 'mail/multiaddmail',data)
+  }
+
   Updatemail(data:any){
-    return this.http.put(this.apiURL + '/mail/updatemail',data)
+    return this.http.put(this.apiURL + 'mail/updatemail',data)
   }
 
   UpdateStatusMail(data:any){
@@ -27,7 +31,6 @@ export class MailService {
   }
 
   MultiDeleteMail(data:any){
-    console.log(data)
     return this.http.delete(this.apiURL + 'mail/multideletemail',{body:{'delete_mail':data}})
   }
 }

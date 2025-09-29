@@ -87,61 +87,38 @@
                     <h6 class="expansion-header mb-4">
                         <i class="pi pi-pencil text-primary me-2"></i> Edit Mail Information
                     </h6>
-                    <div class="row g-4">
-                        <!-- Email -->
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold text-muted">Email ID</label>
-                            <div class="input-group input-group-sm rounded-pill">
-                                <span class="input-group-text bg-light border-0">
-                                    <i class="pi pi-envelope text-primary"></i>
-                                </span>
-                                <input [(ngModel)]="cust.mail_ID" type="text" class="form-control border-0 shadow-sm"
-                                    placeholder="Enter email address" />
+                    <form [formGroup]="editForm">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-muted">Email ID</label>
+                                <div class="input-group input-group-sm rounded-pill">
+                                    <span class="input-group-text bg-light border-0"><i class="pi pi-envelope text-primary"></i></span>
+                                    <input formControlName="mail_ID" type="text" class="form-control border-0 shadow-sm" placeholder="Enter email address" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-muted">Tag</label>
+                                <div class="input-group input-group-sm rounded-pill">
+                                    <span class="input-group-text bg-light border-0"><i class="pi pi-tag text-primary"></i></span>
+                                    <input formControlName="tag_name" type="text" class="form-control border-0 shadow-sm" placeholder="Enter tag name" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-muted">City</label>
+                                <div class="input-group input-group-sm rounded-pill">
+                                    <span class="input-group-text bg-light border-0"><i class="pi pi-map-marker text-primary"></i></span>
+                                    <input formControlName="city_name" type="text" class="form-control border-0 shadow-sm" placeholder="Enter city" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-muted">State</label>
+                                <div class="input-group input-group-sm rounded-pill">
+                                    <span class="input-group-text bg-light border-0"><i class="pi pi-globe text-primary"></i></span>
+                                    <input formControlName="state_name" type="text" class="form-control border-0 shadow-sm" placeholder="Enter state" />
+                                </div>
                             </div>
                         </div>
-
-                        <!-- Tag -->
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold text-muted">Tag</label>
-                            <div class="input-group input-group-sm rounded-pill">
-                                <span class="input-group-text bg-light border-0">
-                                    <i class="pi pi-tag text-primary"></i>
-                                </span>
-                                <input *ngIf="cust.tag" [(ngModel)]="cust.tag.tag_name" type="text"
-                                    class="form-control border-0 shadow-sm" placeholder="Enter tag name" />
-                                <input *ngIf="!cust.tag" type="text" class="form-control border-0 shadow-sm"
-                                    placeholder="Enter tag name" (ngModelChange)="cust.tag = { tag_name: $event }" />
-                            </div>
-                        </div>
-
-                        <!-- City -->
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold text-muted">City</label>
-                            <div class="input-group input-group-sm rounded-pill">
-                                <span class="input-group-text bg-light border-0">
-                                    <i class="pi pi-map-marker text-primary"></i>
-                                </span>
-                                <input *ngIf="cust.area" [(ngModel)]="cust.area.city_name" type="text"
-                                    class="form-control border-0 shadow-sm" placeholder="Enter city" />
-                                <input *ngIf="!cust.area" type="text" class="form-control border-0 shadow-sm"
-                                    placeholder="Enter city" (ngModelChange)="cust.area = { city_name: $event }" />
-                            </div>
-                        </div>
-
-                        <!-- State -->
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold text-muted">State</label>
-                            <div class="input-group input-group-sm rounded-pill">
-                                <span class="input-group-text bg-light border-0">
-                                    <i class="pi pi-globe text-primary"></i>
-                                </span>
-                                <input *ngIf="cust.area" [(ngModel)]="cust.area.state_name" type="text"
-                                    class="form-control border-0 shadow-sm" placeholder="Enter state" />
-                                <input *ngIf="!cust.area" type="text" class="form-control border-0 shadow-sm"
-                                    placeholder="Enter state" (ngModelChange)="cust.area = { state_name: $event }" />
-                            </div>
-                        </div>
-                    </div>
+                    </form>
                 </div>
             </td>
         </tr>
