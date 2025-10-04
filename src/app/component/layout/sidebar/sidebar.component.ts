@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonService } from 'src/app/services/common/common.service';
 
 @Component({
@@ -28,22 +29,20 @@ export class SidebarComponent implements OnInit {
   }, { screen: 'Status', icon: 'bi-grid', route: '/status', menubar_number: 9 },
   { screen: 'Send Mail', icon: 'bi-grid', route: '/sendmail', menubar_number: 10 }]
 
-  constructor(private commonServices: CommonService) { }
+  constructor(private commonServices: CommonService,private router: Router) { }
 
   ngOnInit(): void {
     this.commonServices.getsidebardata().subscribe({
       next: (result: any) => {
-
         this.sidebar = this.filterMenu(result.data)
       },
       error: (err) => {
         if (err.error && err.error.message) {
-          alert(err.error.message);
+          this.router.navigateByUrl('/error', { state: { message: err.error.message } });
         } else {
           alert("Something Wrong!");
         }
         localStorage.removeItem('AESendToken')
-        window.location.reload();
       }
     });
   }

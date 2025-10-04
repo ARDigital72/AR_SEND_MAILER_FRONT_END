@@ -53,7 +53,5 @@ export class AddAreaComponent {
     }else{
       this.areaForm.markAllAsTouched();
     }
-
-
   }
 }

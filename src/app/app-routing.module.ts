@@ -13,6 +13,7 @@ import { AddMailComponent } from './component/mail/add-mail/add-mail.component';
 import { StatusComponent } from './component/status/status.component';
 import { TemplateComponent } from './component/template/template.component';
 import { CreateTemplateComponent } from './component/template/create-template/create-template.component';
+import { ErrorsComponent } from './component/errors/errors.component';
 
 const routes: Routes = [
   {
@@ -63,6 +64,9 @@ const routes: Routes = [
     path: 'createtemp',
     component: CreateTemplateComponent,
     canActivate: [AuthGuard]
+  },{
+    path: 'error',
+    component: ErrorsComponent
   }
 ];
 

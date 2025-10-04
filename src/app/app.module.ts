@@ -39,6 +39,7 @@ import { StatusComponent } from './component/status/status.component';
 import { ErrorsComponent } from './component/errors/errors.component';
 import { TemplateComponent } from './component/template/template.component';
 import { CreateTemplateComponent } from './component/template/create-template/create-template.component';
+import { StatusInterceptor } from './interceptor/status.interceptor';
 
 @NgModule({
   declarations: [
@@ -85,7 +86,7 @@ import { CreateTemplateComponent } from './component/template/create-template/cr
     provide: HTTP_INTERCEPTORS,
     useClass: AuthInterceptor,
     multi: true
-  }],
+  }, { provide: HTTP_INTERCEPTORS, useClass: StatusInterceptor, multi: true }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
